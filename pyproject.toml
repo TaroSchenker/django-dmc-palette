@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-dmc-palette"
+version = "1.0.0"
+description = "Reusable offline Django app with community DMC color validators, CIELAB D65 / CIEDE2000 floss matching, and zero-credit-link cross-stitch fabric template tags."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt"]
+authors = [
+  { name = "Taro Schenker", email = "contact@stitchpaper.com" }
+]
+keywords = ["django", "cross-stitch", "dmc", "cielab", "ciede2000", "validators", "templatetags"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Framework :: Django",
+  "Framework :: Django :: 4.2",
+  "Framework :: Django :: 5.0",
+  "Framework :: Django :: 5.1",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Artistic Software",
+]
+dependencies = ["Django>=4.2"]
+
+[project.urls]
+Homepage = "https://stitchpaper.com/"
+Documentation = "https://stitchpaper.com/dmc-color-chart/"
+Repository = "https://github.com/TaroSchenker/django-dmc-palette"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+django_dmc_palette = ["data/dmc.json", "data/dmc-MIT.txt"]
